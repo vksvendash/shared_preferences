@@ -1,28 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:share_pre/share_pre_again/login_screen.dart';
 import 'package:share_pre/simple_share_preferences/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class FirstProfileScreen extends StatefulWidget {
-  const FirstProfileScreen({super.key});
+class Profile extends StatefulWidget {
+  const Profile({super.key});
 
   @override
-  State<FirstProfileScreen> createState() => _FirstProfileScreenState();
+  State<Profile> createState() => _ProfileState();
 }
 
-class _FirstProfileScreenState extends State<FirstProfileScreen> {
-  var getname="";
-  var getemail="";
+class _ProfileState extends State<Profile> {
+  var email="";
 
-  void getData()async{
-    var sharepre=await SharedPreferences.getInstance();
-    getname=sharepre.getString("SName")!;
-    getemail=sharepre.getString("SEmail")!;
-    sharepre.setBool("Login_status", true);
+ void getData()async{
+    var sharedPre=await SharedPreferences.getInstance();
+    email=sharedPre.getString("Email")!;
     setState(() {
 
     });
   }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -35,22 +32,17 @@ class _FirstProfileScreenState extends State<FirstProfileScreen> {
       appBar: AppBar(
         title: Text("Profile Screen"),
         centerTitle: true,
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.yellow,
       ),
       body: Column(
         children: [
-          Text("Name: ${getname}"),
-          Text("Email: ${getemail}"),
-          SizedBox(
-            height: 20,
-            width: 50,
-          ),
-          ElevatedButton(onPressed: () async{
-            var sharepre=await SharedPreferences.getInstance();
-            sharepre.setBool("Login_status", false);
+          Text("email: $email"),
 
-            Navigator.push(context, MaterialPageRoute(builder: (context) => FirstLoginScreen(),));
-          }, child: Text("Logout"),style: ElevatedButton.styleFrom(backgroundColor: Colors.green,shape: RoundedRectangleBorder()),)
+          ElevatedButton(onPressed: () async{
+            var sharePre=await SharedPreferences.getInstance();
+            sharePre.setBool("Login_Status", false);
+            Navigator.push(context, MaterialPageRoute(builder: (context) => Login(),));
+          }, child: Text("Logout"),style: ElevatedButton.styleFrom(backgroundColor: Colors.yellow,shape: RoundedRectangleBorder()),)
         ],
       ),
     );

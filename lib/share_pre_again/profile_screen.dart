@@ -13,7 +13,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
-    
+
     super.initState();
 
     Provider.of<AuthenticationProvide>(context,listen: false).getprofile();
